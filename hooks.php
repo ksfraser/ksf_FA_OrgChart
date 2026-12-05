@@ -111,13 +111,13 @@ class hooks_ksf_FA_OrgChart extends hooks
      * Register module menus under Org Chart application
      */
     function install_options($app) {
-        if ($app->id == 'orders' && method_exists($this, 'add_module_app')) {
-            $this->add_module_app('orgchart_positions', _("Positions"), 'modules/ksf_FA_OrgChart/index.php?view=positions', SA_ksf_FA_OrgChartVIEW);
-            $this->add_module_app('orgchart_departments', _("Departments"), 'modules/ksf_FA_OrgChart/index.php?view=departments', SA_ksf_FA_OrgChartVIEW);
-            $this->add_module_app('orgchart_teams', _("Teams"), 'modules/ksf_FA_OrgChart/index.php?view=teams', SA_ksf_FA_OrgChartVIEW);
-            $this->add_module_app('orgchart_relationships', _("Relationships"), 'modules/ksf_FA_OrgChart/index.php?view=relationships', SA_ksf_FA_OrgChartVIEW);
-            $this->add_module_app('orgchart_view', _("Org Chart"), 'modules/ksf_FA_OrgChart/index.php?view=org_chart', SA_ksf_FA_OrgChartVIEW);
-            $this->add_module_app('orgchart_config', _("Org Chart Config"), 'modules/ksf_FA_OrgChart/index.php?view=config', SA_ksf_FA_OrgChartMANAGE);
+        if ($app->id == 'orders') {
+            $app->add_rapp_function(0, 'orgchart_positions', _("Positions"), 'modules/ksf_FA_OrgChart/index.php?view=positions', SA_ksf_FA_OrgChartVIEW);
+            $app->add_rapp_function(0, 'orgchart_departments', _("Departments"), 'modules/ksf_FA_OrgChart/index.php?view=departments', SA_ksf_FA_OrgChartVIEW);
+            $app->add_rapp_function(0, 'orgchart_teams', _("Teams"), 'modules/ksf_FA_OrgChart/index.php?view=teams', SA_ksf_FA_OrgChartVIEW);
+            $app->add_rapp_function(0, 'orgchart_relationships', _("Relationships"), 'modules/ksf_FA_OrgChart/index.php?view=relationships', SA_ksf_FA_OrgChartVIEW);
+            $app->add_rapp_function(0, 'orgchart_view', _("Org Chart"), 'modules/ksf_FA_OrgChart/index.php?view=org_chart', SA_ksf_FA_OrgChartVIEW);
+            $app->add_rapp_function(0, 'orgchart_config', _("Org Chart Config"), 'modules/ksf_FA_OrgChart/index.php?view=config', SA_ksf_FA_OrgChartMANAGE);
         }
     }
 
